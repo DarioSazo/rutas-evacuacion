@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Asistente de Evacuación Universitario</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Menú inicial -->
+    <section id="menu" class="card centered">
+      <h1>Asistente de Evacuación</h1>
+      <p class="subtitle">Simulación de rutas de emergencia con algoritmo BFS</p>
+
+      <div class="controls">
+        <label>Edificio
+          <select id="edificio">
+            <option value="Edificio A">Edificio A</option>
+            <option value="Edificio B">Edificio B</option>
+          </select>
+        </label>
+        <label>Piso
+          <select id="piso">
+            <option value="1">1</option>
+            <option value="2">2</option>
+          </select>
+        </label>
+        <label>Aula
+          <select id="aula">
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="A3">A3</option>
+            <option value="A4">A4</option>
+            <option value="A5">A5</option>
+            <option value="A6">A6</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" class="btn-primary">Calcular ruta de evacuación</button>
+      </div>
+    </section>
+
+    <!-- Simulación -->
+    <section id="sim" class="hidden">
+      <div class="topbar">
+        <button id="backBtn" class="btn-secondary">← Volver</button>
+        <div id="info">Edificio: <span id="info-edificio"></span> • Piso: <span id="info-piso"></span> • Aula: <span id="info-aula"></span></div>
+      </div>
+
+      <div class="canvas-wrap">
+        <svg id="map" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div id="result" class="card result hidden">
+        <h3>Ruta encontrada</h3>
+        <p id="rutaText"></p>
+        <p id="tramosText"></p>
+        <p id="explicacionText"></p>
+      </div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

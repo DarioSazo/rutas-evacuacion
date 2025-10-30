@@ -1,0 +1,105 @@
+:root {
+  --bg: #f3f6fb;
+  --card: #ffffff;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --accent: #10b981;
+  --path: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  color: #0f172a;
+}
+
+.centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.card {
+  background: var(--card);
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.08);
+}
+
+#menu {
+  width: 480px;
+  margin: 60px auto;
+  text-align: center;
+}
+.subtitle {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.controls {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+.controls label {
+  display: flex;
+  flex-direction: column;
+  font-size: 14px;
+  color: var(--muted);
+}
+.controls select {
+  padding: 8px 10px;
+  margin-top: 6px;
+  border-radius: 8px;
+  border: 1px solid #e6e9ef;
+}
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+}
+.btn-primary:hover { filter: brightness(.95); }
+
+.hidden { display: none; }
+
+#sim { max-width: 1000px; margin: 30px auto; }
+.topbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.btn-secondary {
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.canvas-wrap {
+  background: linear-gradient(180deg,#eef2ff 0%, #ffffff 100%);
+  padding: 18px;
+  border-radius: 14px;
+  box-shadow: 0 6px 20px rgba(2,6,23,0.06);
+}
+#map { width: 100%; height: 480px; }
+
+.aula { fill: #60a5fa; stroke: #1e3a8a; stroke-width: 2; }
+.pasillo { fill: #e0ecff; stroke: #9ca3af; stroke-width: 1; }
+.salida { fill: #10b981; stroke: #065f46; stroke-width: 2; }
+.node-label { font-size: 14px; fill: white; font-weight: 700; }
+
+.path-line {
+  stroke: #f59e0b;
+  stroke-width: 6;
+  stroke-linecap: round;
+  fill: none;
+  filter: drop-shadow(0px 0px 3px #fbbf24);
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: dash 2s linear forwards;
+}
+@keyframes dash { to { stroke-dashoffset: 0; } }
+
+.result p { margin: 6px 0; }
